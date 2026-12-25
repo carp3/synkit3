@@ -1,0 +1,3 @@
+# the same line ends on every system: scripts for the unit must not get Windows ones
+* text=auto eol=lf
+*.cmd text eol=crlf

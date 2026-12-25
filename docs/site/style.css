@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: MIT
+ * synkit3's website: small changes on top of Doxygen's own style */
+#projectname { font-weight: 600; }
+div.contents { max-width: 60rem; line-height: 1.55; }
+div.contents table.markdownTable { display: block; overflow-x: auto; width: fit-content; max-width: 100%; }
+div.contents table.markdownTable td { vertical-align: top; }
+/* tables without a heading row */
+table.markdownTable tr.markdownTableHead:not(:has(th:not(:empty))) { display: none; }
+/* long lists of values must not push the page wider than a phone */
+td.memItemLeft, td.memItemRight { overflow-wrap: anywhere; }
+/* on a phone the menu button does what the side bar does */
+@media (max-width: 767px) {
+  #side-nav { display: none; }
+  #doc-content { margin-left: 0 !important; }
+  div.contents { margin-left: 12px; margin-right: 12px; }
+}

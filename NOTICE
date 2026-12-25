@@ -1,0 +1,32 @@
+synkit3
+Copyright 2026 synkit3 contributors
+
+This repository contains no files from Ford, QNX or Qt.
+
+* tools/firmware.py contains the firmware readers of synemu3 (https://github.com/carp3/synemu3, GPL-2.0-or-later), shortened.
+* sdk/include/libc holds declarations written for this project from public documentation and from tests on the unit.
+  Numbers, sizes and function types were compared with the system's own so that they match. No text was copied from QNX headers.
+* sdk/src/cxxrt.cpp, cxxthread.cpp, cxxsync20.cpp and cxxwide.cpp implement functions that the headers of LLVM's libc++ expect.
+* sdk/src/cxxchars.cpp is shortened from charconv.cpp of LLVM's libc++ (Apache License 2.0 with LLVM Exceptions,
+  see LICENSE-APACHE-2.0-LLVM.txt).
+  sdk/include/cxx/__config_site and __locale_dir/locale_base_api.h replace the libc++ files with these names.
+
+Used from your computer or downloaded by setup, not included here:
+
+* LLVM, clang, lld and libc++ (https://llvm.org), Apache License 2.0 with LLVM Exceptions. Apps contain code compiled
+  from libc++'s headers and, if they use streams, locale, regular expressions, random_device or the file system, from its
+  source files, which setup downloads unchanged.
+* Qt 5.6.3, module qtbase (https://www.qt.io), LGPL 2.1 / LGPL 3 with the Qt LGPL exception. setup changes two headers
+  (qtypetraits.h and, only for building moc, qsimd_p.h) so that current clang accepts them. Apps use the Qt libraries that are on the unit.
+* Khronos headers for OpenGL ES 2 and EGL (SGI Free Software License B, Khronos licence), taken from Qt's package.
+
+The Windows package (synkit3-windows.zip, in the releases) contains, unchanged unless noted, with their licences:
+
+* llvm/: a part of llvm-mingw (https://github.com/mstorsjo/llvm-mingw): clang, lld and llvm-ar with their libraries, libc++'s
+  headers and source (Apache License 2.0 with LLVM Exceptions), and the winpthreads library of mingw-w64 (MIT and BSD).
+* qt/: headers of Qt 5.6.3 with the changes named above, and its moc tool built from the same source (LGPL 2.1 / LGPL 3 with the
+  Qt LGPL exception). The source package is next to the zip in every release; tools/qt.py makes the changes and builds moc.
+* python/: Python for Windows (https://www.python.org), PSF licence.
+
+Ford and SYNC are trademarks of Ford Motor Company, QNX of BlackBerry Limited, Qt of The Qt Company. The names are used
+only to say what this works with.

@@ -1,0 +1,1 @@
+{"name": "streamtest", "kind": "native", "flags": ["-Wno-deprecated-declarations", "-Wno-string-plus-int", "-Wno-unused-result"]}

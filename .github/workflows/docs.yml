@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Checks that the documentation website builds without warnings. The website itself is the folder synkit3 of the repository
+# carp3/carp3.github.io; "The website" in README.md says how to update it.
+name: docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest          # Homebrew has the current Doxygen; Ubuntu's is years older and looks different
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install doxygen
+      - run: doxygen docs/site/Doxyfile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: build/site

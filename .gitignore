@@ -1,0 +1,40 @@
+# made on your computer from your firmware and from Qt's source: never commit
+out/
+build/
+# parts of the Windows package, made by tools/windows.py: only in the releases
+/dist/
+/llvm/
+/qt/
+/python/
+__pycache__/
+*.pyc
+
+# firmware must never get in here, packed or unpacked
+*14G381*
+*14G391*
+SyncMyRide/
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.7z
+*.rar
+*.img
+*.ifs
+*.bin
+*.raw
+*.qcow2
+*.vbf
+*.so
+*.so.*
+
+# personal files and settings
+.env
+.env.*
+.venv/
+venv/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+._*

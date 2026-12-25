@@ -1,0 +1,55 @@
+/**
+@page examples Examples
+
+They are in the folder `examples`. Run one with `./synkit run examples/hello`.
+
+| | |
+|---|---|
+| @subpage example_hello | the smallest app with QML and C++ |
+| @subpage example_signals | everything the car sends, live; helps to find out what a signal means (C++ and QML) |
+| @subpage example_dashboard | speed, compass, position, buttons, outside temperature and parking sensors, in QML only |
+| @subpage example_canwatch | prints CAN messages and marks what changed |
+| @subpage example_camera | the rear view camera inside an app, flipping in 3D, with OpenGL ES |
+
+@page example_hello hello: QML and C++
+@brief The smallest app with QML and C++.
+
+@par hello/files/main.qml
+@include{lineno} hello/files/main.qml
+
+@par hello/src/greeter.h
+@include{lineno} hello/src/greeter.h
+
+@par hello/src/main.cpp
+@include{lineno} hello/src/main.cpp
+
+@page example_signals signals: everything the car sends
+@brief Shows every signal live and leads through a list of things to do in the car.
+
+@par signals/files/main.qml
+@include{lineno} signals/files/main.qml
+
+@par signals/src/main.cpp
+@include{lineno} signals/src/main.cpp
+
+@par signals/src/watcher.h
+@include{lineno} signals/src/watcher.h
+
+@page example_dashboard dashboard: QML only
+@brief Speed, compass, position, buttons, outside temperature and parking sensors.
+
+@par dashboard/files/main.qml
+@include{lineno} dashboard/files/main.qml
+
+@page example_canwatch canwatch: CAN messages
+@brief Prints CAN messages when they change and marks the new bytes.
+
+@par canwatch/src/main.c
+@include{lineno} canwatch/src/main.c
+
+@page example_camera camera: OpenGL ES and the rear view camera
+@brief The camera's picture inside an app, flipping in 3D.
+
+@par camera/src/main.c
+@include{lineno} camera/src/main.c
+*/

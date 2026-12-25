@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Checks that synkit3 builds on Linux, macOS and Windows, and makes the Windows package. A pushed version tag (v0.1) creates the
+# release with the package; the tag's message becomes its text. The binaries are only in the releases, never in the repository.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - if: runner.os == 'macOS'
+        run: brew install llvm lld
+      - run: python3 tools/check.py
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: python3 tools/windows/package.py downloads
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/synkit3-windows.zip
+            downloads/qtbase-opensource-src-5.6.3.tar.xz
+  windows:
+    needs: package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: windows}
+      - shell: cmd
+        run: |
+          powershell -NoProfile Expand-Archive dist\synkit3-windows.zip "a folder"
+          cd "a folder\synkit3-windows"
+          call synkit.cmd doctor || exit /b 1
+          python\python.exe -X utf8 tools\check.py
+  release:
+    needs: [check, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: windows}
+      # Qt's source goes along because its licence (LGPL) asks for it: the package contains Qt headers and its moc tool.
+      # A tag with a dash (v0.2-rc1) is a test build: a pre-release, never "Latest"
+      - run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          git for-each-ref --format='%(contents:body)' "refs/tags/$TAG" > notes.md
+          case "$TAG" in *-*) pre="--prerelease --latest=false";; *) pre=;; esac
+          gh release create "$TAG" dist/synkit3-windows.zip downloads/qtbase-opensource-src-5.6.3.tar.xz --verify-tag --title "synkit3 $TAG" --notes-file notes.md $pre
