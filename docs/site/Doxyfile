@@ -1,50 +1,21 @@
-# The documentation website: run `doxygen docs/site/Doxyfile` in synkit3's folder, then open build/site/index.html.
-# Only what differs from Doxygen's defaults is written here.
+# Doxygen only collects the comments of the headers here; docs/site/build.py runs it and makes the website.
 PROJECT_NAME           = synkit3
-PROJECT_NUMBER         = 0.1
-PROJECT_BRIEF          = "Apps for Ford SYNC 3 with free tools"
-OUTPUT_DIRECTORY       = build
-HTML_OUTPUT            = site
+OUTPUT_DIRECTORY       = build/doxygen
+GENERATE_HTML          = NO
 GENERATE_LATEX         = NO
-
-# the headers in the order of the API's list
-INPUT                  = README.md docs docs/site \
-                         sdk/include/synkit/synkit.h sdk/include/synkit/signals.h sdk/include/synkit/usb.h \
-                         sdk/include/synkit/qml.h sdk/include/synkit/gfx.h sdk/include/synkit/audio.h \
-                         sdk/include/synkit/camera.h sdk/include/synkit/can.h
-FILE_PATTERNS          = *.md *.h *.dox
-USE_MDFILE_AS_MAINPAGE = README.md
-EXAMPLE_PATH           = examples
-STRIP_FROM_PATH        = sdk/include .
-STRIP_FROM_INC_PATH    = sdk/include
-FULL_PATH_NAMES        = YES
-# links to folders and files of the repository become links to pages
-FILTER_PATTERNS        = *.md=docs/site/filter.py *.h=docs/site/filter.py
+GENERATE_XML           = YES
+XML_PROGRAMLISTING     = NO
+INPUT                  = sdk/include/synkit
+FILE_PATTERNS          = *.h
+STRIP_FROM_PATH        = sdk/include
 OPTIMIZE_OUTPUT_FOR_C  = YES
 TYPEDEF_HIDES_STRUCT   = YES
 EXTENSION_MAPPING      = h=C++
 JAVADOC_AUTOBRIEF      = YES
 MACRO_EXPANSION        = YES
 EXPAND_ONLY_PREDEF     = YES
-TOC_INCLUDE_HEADINGS   = 2
-MARKDOWN_ID_STYLE      = GITHUB
 SORT_MEMBER_DOCS       = NO
-SHOW_USED_FILES        = NO
-SHOW_NAMESPACES        = NO
-VERBATIM_HEADERS       = NO
-HAVE_DOT               = NO
 QUIET                  = YES
 WARN_NO_PARAMDOC       = YES
 # everything public must be documented; the website is not built otherwise
 WARN_AS_ERROR          = FAIL_ON_WARNINGS
-
-LAYOUT_FILE            = docs/site/layout.xml
-HTML_EXTRA_STYLESHEET  = docs/site/style.css
-HTML_EXTRA_FILES       = LICENSE-MIT.txt LICENSE-GPL-2.0.txt LICENSE-APACHE-2.0-LLVM.txt NOTICE
-HTML_COLORSTYLE        = TOGGLE
-GENERATE_TREEVIEW      = YES
-DISABLE_INDEX          = NO
-FULL_SIDEBAR           = NO
-HTML_COPY_CLIPBOARD    = YES
-SEARCHENGINE           = YES
-SERVER_BASED_SEARCH    = NO

@@ -1,0 +1,84 @@
+<section class="hero">
+  <div>
+    <h1>Write your own apps for Ford SYNC 3</h1>
+    <p>In QML, C++ or C, on macOS, Linux or Windows. You need no QNX software or licence, only your own copy of a SYNC 3 firmware package.</p>
+    <p class="go"><a class="button" href="start.html">Get started</a> <a href="{{GITHUB}}/releases">Download for Windows</a></p>
+    <p class="note">Version {{VERSION}}. Tested in the synemu3 emulator, not in a car yet.</p>
+  </div>
+  <div class="unit"><img src="pictures/camera.jpg" width="800" height="480" alt="An app on the unit's screen: the rear view camera's picture, turned in 3D"></div>
+</section>
+
+<section class="band pair">
+  <div>
+    <h2>This is a whole app</h2>
+    <p>The <code>car</code> object is always there. Values follow the car by themselves.</p>
+<pre data-lang="qml">
+import QtQuick 2.6
+import QtQuick.Window 2.2
+
+Window {
+    visible: true
+    width: 800; height: 480
+    color: car.night ? "black" : "white"
+
+    Text {
+        anchors.centerIn: parent
+        text: Math.round(car.speed) + " km/h"
+        color: car.reverse ? "red" : "royalblue"
+        font.pixelSize: 140
+    }
+}
+</pre>
+  </div>
+  <div class="unit"><img src="pictures/speed.png" width="800" height="480" alt="The app's screen: 72 km/h in blue on white"></div>
+</section>
+
+<section class="band dark">
+  <h2>What an app can read from the car</h2>
+  <ul class="reads">
+    <li><a href="car-data.html"><strong>Driving</strong><span>speed, reverse gear, ignition, whether the car is moving</span></a></li>
+    <li><a href="car-data.html"><strong>Position</strong><span>GPS position, direction of travel, compass</span></a></li>
+    <li><a href="car-data.html"><strong>Around the car</strong><span>outside temperature, eight parking sensors</span></a></li>
+    <li><a href="car-data.html#buttons"><strong>Buttons</strong><span>faceplate, steering wheel, both knobs, and touch</span></a></li>
+    <li><a href="signals.html"><strong>1,394 signals by name</strong><span>doors, lights, tyres, fuel, engine, climate; what your car sends of them</span></a></li>
+    <li><a href="can.html"><strong>CAN messages</strong><span>the ones the unit receives, as Ford's service hands them out</span></a></li>
+    <li><a href="usb.html"><strong>USB devices</strong><span>what is plugged in, and where its files are</span></a></li>
+    <li><a href="api-camera.html"><strong>Rear view camera</strong><span>its picture inside your app, also without reverse gear</span></a></li>
+  </ul>
+  <p>Reading only. synkit3 sends no commands to the car; it can ask for the speakers and switch on the camera, nothing else.</p>
+</section>
+
+<section class="band">
+  <h2>Examples to start from</h2>
+  <div class="shots">
+    <a href="example-dashboard.html"><img src="pictures/dashboard.png" width="800" height="480" alt=""><strong>dashboard</strong><span>Car data in QML only</span></a>
+    <a href="example-signals.html"><img src="pictures/signals.png" width="800" height="480" alt=""><strong>signals</strong><span>Everything the car sends, live</span></a>
+    <a href="example-hello.html"><img src="pictures/hello.png" width="800" height="480" alt=""><strong>hello</strong><span>QML with a C++ class behind it</span></a>
+    <a href="example-camera.html"><img src="pictures/camera.jpg" width="800" height="480" alt=""><strong>camera</strong><span>C and OpenGL ES 2</span></a>
+  </div>
+</section>
+
+<section class="band pair road">
+  <div>
+    <h2>Three commands to your first app</h2>
+<pre data-lang="bash">
+./synkit setup NU5T-14G381-AE_1778770590000.TAR.GZ
+./synkit new qml ../my-app
+./synkit run ../my-app
+</pre>
+    <p><code>run</code> builds the app and starts it in <a href="https://github.com/carp3/synemu3">synemu3</a>, an emulator of the unit. <a href="start.html">The guide</a> has the steps for each system.</p>
+  </div>
+  <div>
+    <h2>Before you put it in a car</h2>
+    <ul>
+      <li>No app made with synkit3 has run in a real car yet. If you try one, <a href="{{GITHUB}}/issues">tell us how it went</a>.</li>
+      <li>An app is a native program with full rights on the unit. Run only apps you trust.</li>
+      <li>Installing needs FMods' tools on the unit. An app can also run <a href="install.html#run-it-from-the-stick-without-installing">from a USB stick</a>, without being installed.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Tools: GPL-2.0-or-later. What ends up in your app: MIT. <a href="{{GITHUB}}#licences">Licences</a></p>
+  <p>An independent hobby project, not connected with or endorsed by Ford, BlackBerry QNX or The Qt Company. It contains no Ford or QNX files.</p>
+</footer>

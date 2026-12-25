@@ -61,7 +61,8 @@ def main():
     qt.make(source, TOP / 'qt', 'win32', cross_compiler(package))
     shutil.rmtree(DIST / 'sysroot')
     files = sorted(f for f in TOP.rglob('*') if f.is_file())
-    home = [f for f in files if str(Path.home()).encode() in f.read_bytes()]
+    downloaded = (TOP / 'llvm', TOP / 'python')                # as they come; LLVM's own build computer had a home folder too
+    home = [f for f in files if not any(d in f.parents for d in downloaded) and str(Path.home()).encode() in f.read_bytes()]
     if home:
         sys.exit('Folder names of this computer are in: ' + ', '.join(str(f.relative_to(TOP)) for f in home[:5]))
     out = DIST / 'synkit3-windows.zip'

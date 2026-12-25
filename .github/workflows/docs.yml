@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Checks that the documentation website builds without warnings. The website itself is the folder synkit3 of the repository
+# Checks that the documentation website builds and that its links work. The website itself is the folder synkit3 of the repository
 # carp3/carp3.github.io; "The website" in README.md says how to update it.
 name: docs
 on:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: brew install doxygen
-      - run: doxygen docs/site/Doxyfile
+      - run: python3 docs/site/build.py
       - uses: actions/upload-artifact@v4
         with:
           name: website

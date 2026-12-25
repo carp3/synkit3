@@ -1,0 +1,82 @@
+# Get started
+
+From nothing to your own app in the emulator. It takes about ten minutes, most of it waiting.
+
+You need two things that are not part of synkit3:
+
+* **A SYNC 3 firmware package**, NU5T-14G381-AE or -AD. synkit3 reads from it which functions the unit offers. The download links are
+  in the [list of CyanLabs](https://cyanlabs.net/fhub/sync3/sw-db/?ivsu=NU5T-14G381-AE).
+* **[synemu3](https://github.com/carp3/synemu3)** 0.13 or newer, an emulator of the unit, to try your app. It uses the same firmware package.
+
+## 1. Install the tools
+
+**macOS.** Xcode's command line tools, Python 3.12 or newer, and:
+
+```bash
+brew install llvm lld
+```
+
+**Linux**, Intel or ARM. Python 3.12 or newer and a C++ compiler; setup downloads the rest.
+
+```bash
+sudo apt install python3 g++
+```
+
+**Windows** 10 or 11. Download `synkit3-windows.zip` from the [releases](https://github.com/carp3/synkit3/releases) and unpack it. The
+compiler, Qt's headers and Python are inside, nothing gets installed.
+
+On macOS and Linux, get synkit3 itself:
+
+```bash
+git clone https://github.com/carp3/synkit3.git
+cd synkit3
+```
+
+## 2. Set it up, once
+
+Give it your firmware package: the `.tar.gz`, the zip it came in, or its folder.
+
+```bash
+./synkit setup ~/Downloads/NU5T-14G381-AE_1778770590000.TAR.GZ
+```
+
+On Windows drag the package onto `setup.cmd`. Afterwards open `command window.cmd` and type the commands below without `./`.
+
+Setup asks where synemu3 is if it does not find it. It needs 4 GB of free disk space for a moment and keeps about 70 MB, on Linux 240 MB.
+
+## 3. Make an app and run it
+
+```bash
+./synkit new qml ../my-app
+```
+
+Start synemu3, wait for the home screen, then:
+
+```bash
+./synkit run ../my-app
+```
+
+This builds the app, copies it to the unit and starts it. What the app prints appears in your terminal; Ctrl+C stops it. Now change
+`my-app/files/main.qml` and run it again.
+
+There are three templates:
+
+| Template | Use it for |
+|---|---|
+| `qml` | a user interface in QML and JavaScript only |
+| `qt` | the same with your own C++17 classes behind it |
+| `gles` | your own drawing with OpenGL ES 2, in C or C++: 3D, games, ports |
+
+## If it does not work
+
+* **"The unit is busy"**: on a slow computer the emulated unit takes its time. synemu3's Lite mode helps.
+* **"The unit's file connection does not answer"**: synemu3's web interface has its Files page open. That page and synkit3 cannot use the
+  connection at the same time; the other pages are fine.
+* **Anything else**: `./synkit doctor` checks your computer, `./synkit build --verbose` shows every command.
+
+## Where to go next
+
+* [The hello example](../examples/hello/) explains each file of a small app with QML and C++.
+* [Car data](car-data.md) shows how to read speed, gear, position and buttons.
+* [What works on the unit](runtime.md) lists the Qt modules and C++ features you can use.
+* [Installing on a unit](install.md) makes a zip for the USB stick.
