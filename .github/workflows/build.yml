@@ -45,7 +45,7 @@ jobs:
         with: {name: windows}
       - shell: cmd
         run: |
-          powershell -NoProfile Expand-Archive dist\synkit3-windows.zip "a folder"
+          powershell -NoProfile -Command "Expand-Archive dist\synkit3-windows.zip 'a folder'" || exit /b 1
           cd "a folder\synkit3-windows"
           call synkit.cmd doctor || exit /b 1
           python\python.exe -X utf8 tools\check.py

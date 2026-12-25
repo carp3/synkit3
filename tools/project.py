@@ -41,6 +41,7 @@ def make_signals(program):
         print(f"  the car's signals could not be read ({e}); everything else works"); table = []
     else:
         print(f"  {sum(len(m['signals']) for m in table)} signals of the car in {sum(1 for m in table if m['signals'])} messages")
+    T.OUT.mkdir(parents=True, exist_ok=True)
     (T.OUT / 'signals.json').write_text(json.dumps(table))
     (T.OUT / 'signals.c').write_text(signals.source(table))
 
