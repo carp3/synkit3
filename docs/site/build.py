@@ -27,6 +27,8 @@ EXAMPLES = {
 }
 API = ['car', 'buttons', 'signals', 'can', 'items', 'usb', 'gfx', 'camera', 'audio', 'speakers', 'qml', 'app']
 
+TITLES = {f'{k}.md': t for k, t in START + GUIDES} | {f'examples/{k}': f'the example {k}' for k in EXAMPLES}      # links that only say a file's name
+
 esc = html.escape
 links = {}          # Doxygen's id -> address
 names = {}          # name in the API -> address
@@ -114,12 +116,22 @@ def inline(text, base):
         return keep(s)
     text = re.sub(r'`([^`]+)`', ticks, text)
     text = esc(text, quote=False)
-    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{esc(target(m[2], base))}">{re.sub("[.]md$", "", m[1])}</a>', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{esc(target(m[2], base))}">{TITLES.get(m[1], m[1])}</a>', text)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])', r'<em>\1</em>', text)
     while '\0' in text:
         text = re.sub('\0(\\d+)\0', lambda m: kept[int(m[1])], text)
     return re.sub(r'<a [^>]*>(<a [^>]*>.*?</a>)</a>', r'\1', text)
+
+
+def row_id(cells, heads):
+    """a row of the QML reference can be linked to and found: "speed", "buttonPressed" ..."""
+    if not heads or heads[0][1] != 'QML reference':
+        return ''
+    found = re.findall(r'`(?:bool )?(\w+)[`(]', cells[0])
+    for name in found:
+        search.append([('car.' if heads[-1][1] != 'Signals' else '') + name, f'qml.html#{found[0]}', 'QML', re.sub(r'[`*]|\[|\]\([^)]*\)|,? [Ss]ee \[.*', '', cells[2] if len(cells) > 2 else cells[1])])
+    return f' id="{found[0]}"' if found else ''
 
 
 def markdown(text, base):
@@ -149,7 +161,7 @@ def markdown(text, base):
                 i += 1
             head = ''.join(f'<th>{inl(c)}</th>' for c in rows[0])
             out.append('<div class="wide"><table>' + (f'<thead><tr>{head}</tr></thead>' if any(rows[0]) else '') + '<tbody>'
-                       + ''.join('<tr>' + ''.join(f'<td>{inl(c)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</tbody></table></div>')
+                       + ''.join(f'<tr{row_id(r, heads)}>' + ''.join(f'<td>{inl(c)}</td>' for c in r) + '</tr>' for r in rows[2:]) + '</tbody></table></div>')
         elif m := re.match(r'(\* |\d+\. )', line):
             tag, items = 'ul' if line[0] == '*' else 'ol', []
             while i < len(lines) and (n := re.match(r'\* ' if tag == 'ul' else r'\d+\. ', lines[i])):
@@ -247,6 +259,7 @@ def entry(m, where, page):
         for v in m.findall('enumvalue'):
             given = plain(v.find('initializer')).lstrip('= ')
             value = (int(given, 0) if re.fullmatch(r'-?\w+', given) else given) if given else value + 1        # or a sum: shown as it is
+            search.append([v.findtext('name'), links[v.get('id')], where, plain(v.find('briefdescription'))])
             rows.append((v.findtext('name'), given or value, inside(v.find('briefdescription')) + inside(v.find('detaileddescription'))))
         if any(r[2] for r in rows):
             out.append('<div class="wide"><table><tbody>' + ''.join(f'<tr id="{n}"><td><code>{n}</code></td><td class="n">{x}</td><td>{t}</td></tr>' for n, x, t in rows) + '</tbody></table></div>')
@@ -265,6 +278,7 @@ def fields(c, where, page):
         out.append('<div class="wide"><table><tbody>')
         for m in members:
             text = inside(m.find('briefdescription')) + ' ' + inside(m.find('detaileddescription'))
+            search.append([f'{name}.{m.findtext("name")}', links[m.get('id')], where, re.sub(r'<[^>]+>', '', html.unescape(text)).strip()])
             out.append(f'<tr id="{links[m.get("id")].split("#")[1]}"><td><code>{m.findtext("name")}</code></td><td class="t"><code>{plain(m.find("type"))}{esc(m.findtext("argsstring") or "")}</code></td><td>{text}</td></tr>')
         out.append('</tbody></table></div>')
     out.append('</section>')
