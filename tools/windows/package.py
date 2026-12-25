@@ -5,7 +5,7 @@ Runs on macOS and Linux, needs a compiler as for synkit3 itself. The parts are d
 
   python3 tools/windows/package.py [folder for the downloads]
 """
-import re, shutil, sys, zipfile
+import os, re, shutil, sys, zipfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -61,8 +61,10 @@ def main():
     qt.make(source, TOP / 'qt', 'win32', cross_compiler(package))
     shutil.rmtree(DIST / 'sysroot')
     files = sorted(f for f in TOP.rglob('*') if f.is_file())
-    downloaded = (TOP / 'llvm', TOP / 'python')                # as they come; LLVM's own build computer had a home folder too
-    home = [f for f in files if not any(d in f.parents for d in downloaded) and str(Path.home()).encode() in f.read_bytes()]
+    # Names of folders here must not end up in the package. What was downloaded has those of LLVM's own build computer: a GitHub
+    # one, whose home folder is called like that of the computer this runs on at GitHub. There, look for our own folder only.
+    private = str(T.ROOT if os.environ.get('GITHUB_ACTIONS') else Path.home()).encode()
+    home = [f for f in files if not {TOP / 'llvm', TOP / 'python'} & set(f.parents) and private in f.read_bytes()]
     if home:
         sys.exit('Folder names of this computer are in: ' + ', '.join(str(f.relative_to(TOP)) for f in home[:5]))
     out = DIST / 'synkit3-windows.zip'
