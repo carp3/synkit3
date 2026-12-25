@@ -14,7 +14,17 @@ QT = ROOT / 'qt' if BUNDLED else OUT / 'qt'
 COMPILER = ROOT / 'llvm' if BUNDLED else OUT / 'compiler'
 WINDOWS = os.name == 'nt'
 EXE = '.exe' if WINDOWS else ''
-COMMAND = '.\\synkit' if WINDOWS else './synkit'                    # how the user calls us, for messages
+
+
+def _command():
+    """how the user calls us, for messages: `synkit` if that is this one in every folder"""
+    if WINDOWS:
+        return 'synkit' if any(p and Path(p) == ROOT / 'bin' for p in os.environ.get('PATH', '').split(';')) else '.\\synkit'
+    found = shutil.which('synkit')
+    return 'synkit' if found and Path(found).resolve() == ROOT / 'synkit' else './synkit'
+
+
+COMMAND = _command()
 VERSION = '0.1.0'
 
 ARCH = ['-target', 'armv7-none-eabi', '-march=armv7-a', '-mtune=cortex-a15', '-mfloat-abi=softfp', '-mfpu=vfpv3-d16',

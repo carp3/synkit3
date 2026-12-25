@@ -10,6 +10,7 @@
   ./synkit package [FOLDER]              make a zip for a car's USB stick (needs FMods' Custom Apps Loader there)
   ./synkit package [FOLDER] --usb        the same, but the app runs from the stick and nothing is installed
   ./synkit signals [WORD]                list what the car sends (docs/signals.md)
+  ./synkit path [--remove]               make synkit work in every folder (PATH)
   ./synkit doctor                        check this computer
 """
 import argparse, json, os, shutil, sys
@@ -43,7 +44,16 @@ def setup(a):
     print('3/3 synkit libraries')
     project.build_sdk(tools)
     T.save_config(setup=T.VERSION, firmware=part)
-    print(f"Ready. Next:  {T.COMMAND} new qml {os.path.join('..', 'my-app')}")
+    print('synkit3 is ready.')
+    import path
+    path.ask()
+    print('Next, in the folder where your app shall be:  synkit new qml my-app' if path.added() else
+          f"Next:  {T.COMMAND} new qml {os.path.join('..', 'my-app')}")
+
+
+def path(a):
+    import path
+    path.remove() if a.remove else path.add()
 
 
 def new(a):
@@ -139,6 +149,7 @@ def main():
     s = sub.add_parser('stop'); s.add_argument('folder', nargs='?', default='.'); s.add_argument('--emulator'); s.set_defaults(f=stop)
     s = sub.add_parser('package'); s.add_argument('folder', nargs='?', default='.'); s.add_argument('--usb', action='store_true', help='run from the stick, install nothing'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(f=package)
     s = sub.add_parser('signals'); s.add_argument('word', nargs='*'); s.set_defaults(f=signals)
+    s = sub.add_parser('path'); s.add_argument('--remove', action='store_true'); s.set_defaults(f=path)
     s = sub.add_parser('doctor'); s.set_defaults(f=doctor)
     a = ap.parse_args()
     if not a.cmd:

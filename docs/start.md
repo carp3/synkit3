@@ -40,21 +40,29 @@ Give it your firmware package: the `.tar.gz`, the zip it came in, or its folder.
 ./synkit setup ~/Downloads/NU5T-14G381-AE_1778770590000.TAR.GZ
 ```
 
-On Windows drag the package onto `setup.cmd`. Afterwards open `command window.cmd` and type the commands below without `./`.
+On Windows drag the package onto `setup.cmd`.
 
-Setup asks where synemu3 is if it does not find it. It needs 4 GB of free disk space for a moment and keeps about 70 MB, on Linux 240 MB.
+Setup asks two things: where synemu3 is, if it does not find it, and whether `synkit` shall work in every folder. If you say yes, it adds a folder to
+your PATH (Windows) or makes a link in `~/.local/bin` (macOS, Linux). `synkit path` does that later, `synkit path --remove` undoes it.
+
+It needs 4 GB of free disk space for a moment and keeps about 70 MB, on Linux 240 MB.
 
 ## 3. Make an app and run it
 
+Open a new terminal in the folder where you keep your projects:
+
 ```bash
-./synkit new qml ../my-app
+synkit new qml my-app
 ```
 
 Start synemu3, wait for the home screen, then:
 
 ```bash
-./synkit run ../my-app
+synkit run my-app
 ```
+
+Your app can be in any folder. Keep it outside of synkit3's own, so that an update of synkit3 cannot touch it. If `synkit` is not in your PATH, call it
+from synkit3's folder: `./synkit new qml ../my-app`, on Windows `.\synkit new qml ..\my-app`.
 
 This builds the app, copies it to the unit and starts it. What the app prints appears in your terminal; Ctrl+C stops it. Now change
 `my-app/files/main.qml` and run it again.
@@ -72,7 +80,7 @@ There are three templates:
 * **"The unit is busy"**: on a slow computer the emulated unit takes its time. synemu3's Lite mode helps.
 * **"The unit's file connection does not answer"**: synemu3's web interface has its Files page open. That page and synkit3 cannot use the
   connection at the same time; the other pages are fine.
-* **Anything else**: `./synkit doctor` checks your computer, `./synkit build --verbose` shows every command.
+* **Anything else**: `synkit doctor` checks your computer, `synkit build --verbose` shows every command.
 
 ## Where to go next
 

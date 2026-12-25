@@ -22,5 +22,6 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
+set "PATH=%PATH%;%~dp0bin"
 echo You can type synkit commands here, for example:  synkit build examples\hello
 cmd /k

@@ -7,15 +7,17 @@ You need 64 bit Windows 10 or 11, 4 GB of free space, and your own SYNC 3 firmwa
 1. Unpack the zip into a folder with a short path, for example C:\synkit3.
 2. Drag your firmware package (NU5T-14G381-AE or -AD, as .tar.gz, .zip or folder) onto setup.cmd. It takes a few minutes, once.
    If Windows shows "Windows protected your PC": More info, Run anyway. The programs are not signed.
-3. Open "command window.cmd" and type:
+   At the end it asks whether synkit shall work in every folder (it adds the folder bin to your PATH).
+3. Open a new command window in the folder where you keep your projects and type:
 
-     synkit new qml ..\my-app
-     synkit run ..\my-app
+     synkit new qml my-app
+     synkit run my-app
 
    "run" needs the emulator synemu3 (https://github.com/carp3/synemu3), started and showing the home screen.
    "synkit build" and "synkit package" work without it. On a slow computer choose synemu3's Lite mode.
 
-In PowerShell write .\synkit instead of synkit. The guides are in the folder docs, and in README.md.
+If you did not want synkit in your PATH, use "command window.cmd" here. The guides are in the folder docs, and in README.md.
 
 To move to a newer version, unpack it into a new folder and run its setup.cmd. Your apps are your own folders; keep them
-outside of this one. To remove synkit3, delete the folder.
+outside of this one. To remove synkit3, type
+synkit path --remove and delete the folder.

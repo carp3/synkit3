@@ -2,7 +2,7 @@
 
 ## Commands
 
-On Windows leave out `./`; in PowerShell write `.\synkit`.
+If `synkit` is in your PATH, leave out `./`. If not, call it from synkit3's folder, on Windows as `.\synkit`.
 
 `FOLDER` is the app's folder; without it the current one is used.
 
@@ -15,6 +15,7 @@ On Windows leave out `./`; in PowerShell write `.\synkit`.
 | `./synkit stop [FOLDER]` | Stops it there |
 | `./synkit package [FOLDER]` | Makes a zip that installs the app from a USB stick, see [install.md](install.md). `--usb`: the app runs from the stick and nothing is installed |
 | `./synkit signals [WORD ...]` | Lists what the car sends, see [signals.md](signals.md) |
+| `./synkit path` | Makes `synkit` work in every folder: adds a folder to your PATH (Windows) or makes a link in `~/.local/bin` (macOS, Linux). `--remove` undoes it |
 | `./synkit doctor` | Checks this computer |
 
 ## The app's folder

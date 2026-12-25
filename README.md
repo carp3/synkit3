@@ -18,8 +18,8 @@ Window {
 ```
 ```bash
 ./synkit setup NU5T-14G381-AE_1778770590000.TAR.GZ      # once
-./synkit new qml ../my-app
-./synkit run ../my-app                                  # in the synemu3 emulator
+synkit new qml my-app                                   # in any folder
+synkit run my-app                                       # in the synemu3 emulator
 ```
 
 **Version 0.1. Tested in the [synemu3](https://github.com/carp3/synemu3) emulator with firmware 3.4.23188 and 3.4.26057, not in a car yet.**

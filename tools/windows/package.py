@@ -46,9 +46,10 @@ def main():
             shutil.copytree(T.ROOT / name, TOP / name, ignore=shutil.ignore_patterns('build', '__pycache__', '.DS_Store', '._*'))
         else:
             shutil.copy(T.ROOT / name, TOP / name)
-    for f in HERE.glob('*'):
+    (TOP / 'bin').mkdir()
+    for f in [*HERE.glob('*'), HERE / 'bin/synkit.cmd']:
         if f.suffix in ('.cmd', '.txt'):
-            (TOP / f.name).write_bytes(f.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+            (TOP / f.relative_to(HERE)).write_bytes(f.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
     print('compiler')
     package = fetch.get('compiler-windows-x86_64', CACHE)
     fetch.unpack_compiler(package, TOP / 'llvm')
