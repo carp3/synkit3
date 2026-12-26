@@ -407,7 +407,7 @@ def main():
             more, toc = markdown((folder / 'README.md').read_text(encoding='utf-8').split('\n', 1)[1], folder)
             body += more
         else:
-            body += block(f'./synkit run examples/{key}', 'bash')
+            body += block(f'synkit run examples/{key}', 'bash')
         for f in sorted(folder.glob('files/*')) + sorted(folder.glob('src/*')):
             name = f.relative_to(folder).as_posix()
             toc.append((2, name, slug(name)))

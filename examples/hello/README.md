@@ -12,7 +12,7 @@ A small complete app: a screen in QML and a button that calls C++.
 From the synkit3 folder, build it and show every command:
 
 ```bash
-./synkit build examples/hello --verbose
+synkit build examples/hello --verbose
 ```
 
 1. **moc** reads `greeter.h` and writes `build/obj/moc_greeter.h.cpp`, the code that connects the class to QML.
@@ -24,5 +24,5 @@ From the synkit3 folder, build it and show every command:
 `build/hello/` is the finished app. With synemu3 running, this builds it, copies it to the unit and starts it:
 
 ```bash
-./synkit run examples/hello
+synkit run examples/hello
 ```

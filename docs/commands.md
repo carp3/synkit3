@@ -2,21 +2,22 @@
 
 ## Commands
 
-If `synkit` is in your PATH, leave out `./`. If not, call it from synkit3's folder, on Windows as `.\synkit`.
+`synkit` works in every folder if setup added it to your PATH; `./synkit path` does that later. Otherwise call it from synkit3's folder: `./synkit`, on
+Windows `.\synkit`.
 
 `FOLDER` is the app's folder; without it the current one is used.
 
 | Command | |
 |---|---|
-| `./synkit setup PACKAGE` | Once: reads your SYNC 3 firmware package (folder, `.tar.gz` or `.zip`), fetches Qt's headers and builds the libraries, and asks where synemu3 is. `--qt FILE` uses a Qt source package you already have |
-| `./synkit new TEMPLATE FOLDER` | Starts an app from the template `qml`, `qt` or `gles` |
-| `./synkit build [FOLDER]` | Builds it into `build/<name>/`. `--verbose` shows every command |
-| `./synkit run [FOLDER]` | Builds it and runs it on a unit in synemu3. `--emulator DIR` says where synemu3 is and is remembered; `--seconds N` shows the output that long and leaves the app running |
-| `./synkit stop [FOLDER]` | Stops it there |
-| `./synkit package [FOLDER]` | Makes a zip that installs the app from a USB stick, see [install.md](install.md). `--usb`: the app runs from the stick and nothing is installed |
-| `./synkit signals [WORD ...]` | Lists what the car sends, see [signals.md](signals.md) |
-| `./synkit path` | Makes `synkit` work in every folder: adds a folder to your PATH (Windows) or makes a link in `~/.local/bin` (macOS, Linux). `--remove` undoes it |
-| `./synkit doctor` | Checks this computer |
+| `synkit setup PACKAGE` | Once: reads your SYNC 3 firmware package (folder, `.tar.gz` or `.zip`), fetches Qt's headers and builds the libraries, and asks where synemu3 is. `--qt FILE` uses a Qt source package you already have |
+| `synkit new TEMPLATE FOLDER` | Starts an app from the template `qml`, `qt` or `gles` |
+| `synkit build [FOLDER]` | Builds it into `build/<name>/`. `--verbose` shows every command |
+| `synkit run [FOLDER]` | Builds it and runs it on a unit in synemu3. `--emulator DIR` says where synemu3 is and is remembered; `--seconds N` shows the output that long and leaves the app running |
+| `synkit stop [FOLDER]` | Stops it there |
+| `synkit package [FOLDER]` | Makes a zip that installs the app from a USB stick, see [install.md](install.md). `--usb`: the app runs from the stick and nothing is installed |
+| `synkit signals [WORD ...]` | Lists what the car sends, see [signals.md](signals.md) |
+| `synkit path` | Makes `synkit` work in every folder: adds a folder to your PATH (Windows) or makes a link in `~/.local/bin` (macOS, Linux). `--remove` undoes it |
+| `synkit doctor` | Checks this computer |
 
 ## The app's folder
 

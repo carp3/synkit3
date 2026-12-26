@@ -1,6 +1,6 @@
 # Installing an app on a unit
 
-`./synkit package` packs an app for the **Custom Apps Loader** from [FMods](https://syncdb.fmods.net). The app then has a
+`synkit package` packs an app for the **Custom Apps Loader** from [FMods](https://syncdb.fmods.net). The app then has a
 tile under Apps and is started from there, with no computer connected.
 
 **Tested only in the synemu3 emulator** (firmware NU5T-14G381-AD, FMods Installer 1.0, FMods Tools 3.6, Custom Apps
@@ -19,7 +19,7 @@ Without them the package changes nothing; if the Tools are there, a message says
 ## Make the package
 
 ```bash
-./synkit package ../my-app
+synkit package my-app
 ```
 
 The result is `build/<name>-<version>.zip`. These lines in `synkit.json` are optional:
@@ -49,7 +49,7 @@ uninstall it, hold its tile.
 ## Run it from the stick, without installing
 
 ```bash
-./synkit package ../my-app --usb
+synkit package my-app --usb
 ```
 
 makes `build/<name>-<version>-usb.zip`. Plug the stick in and the app starts by itself. It is copied into the unit's memory, runs from

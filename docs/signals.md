@@ -18,7 +18,7 @@ Connections { target: car; onSignalsChanged: fuel.text = car.value("FuelLvl_Pc_D
 
 * **All of it is inside your executable.** Nothing is installed on the unit or changed there, no other program is needed, and it
   works without a window too. It only listens; nothing is sent to the car.
-* `./synkit signals` lists all names, `./synkit signals tire press` those with both words.
+* `synkit signals` lists all names, `synkit signals tire press` those with both words.
 * `synkit setup` makes the list from your own firmware package, so it is not part of synkit3. Do not publish the files
   `out/signals.*`; the names in them are Ford's.
 
@@ -41,7 +41,7 @@ clear units.
 
 ## Trying it in a car
 
-`./synkit package examples/signals --usb` makes a zip for a USB stick. The app starts from the stick, installs nothing, leads through
+`synkit package examples/signals --usb` makes a zip for a USB stick. The app starts from the stick, installs nothing, leads through
 a list of things to do (doors, lights, belts and so on) and writes every change to `results/signals.txt` on the stick, with the step
 it belongs to. Signals about the car's keys are left out of that file.
 
