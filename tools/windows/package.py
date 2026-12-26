@@ -80,4 +80,6 @@ if __name__ == '__main__':
     try:
         main()
     except T.ToolError as e:
+        if os.environ.get('GITHUB_ACTIONS'):
+            print(f'::error::{e}')                               # readable on the page of the run
         sys.exit(f'package: {e}')

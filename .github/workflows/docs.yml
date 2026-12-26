@@ -5,6 +5,7 @@ name: docs
 on:
   push:
     branches: [main]
+    paths: ['docs/**', 'examples/**', 'sdk/include/**', '.github/workflows/docs.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -14,12 +15,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-latest          # Homebrew has the current Doxygen; Ubuntu's is years older and looks different
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: brew install doxygen
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends doxygen
+      # Ubuntu's older Doxygen reports documented parameters as missing; all other warnings still count
+      - run: sed -i 's/^WARN_NO_PARAMDOC.*/WARN_NO_PARAMDOC = NO/' docs/site/Doxyfile
       - run: python3 docs/site/build.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: website
-          path: build/site

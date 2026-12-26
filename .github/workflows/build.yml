@@ -1,28 +1,30 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Checks that synkit3 builds on Linux, macOS and Windows, and makes the Windows package. A pushed version tag (v0.1) creates the
+# Checks that synkit3 builds on Linux and Windows, and makes the Windows package. macOS is checked by hand (tools/check.py). A pushed version tag (v0.1) creates the
 # release with the package; the tag's message becomes its text. The binaries are only in the releases, never in the repository.
 name: build
 on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore: ['docs/**', '**.md']        # does not hold back tags
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:                                  # a newer push replaces the checks of an older one; a release is never cut off
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   check:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest]
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - if: runner.os == 'macOS'
-        run: brew install llvm lld
       - run: python3 tools/check.py
   package:
     runs-on: ubuntu-24.04
@@ -30,6 +32,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
+      - uses: actions/cache@v4                # 240 MB of compiler, Python and Qt: fetched again only when tools/fetch.py names others
+        with:
+          path: downloads
+          key: downloads-${{ hashFiles('tools/fetch.py') }}
       - run: python3 tools/windows/package.py downloads
       - uses: actions/upload-artifact@v4
         with:

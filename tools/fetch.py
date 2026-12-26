@@ -22,8 +22,8 @@ def sha256(path):
 
 
 def download(url, to):
-    """to: an open file. A connection can break: three attempts"""
-    for left in (2, 1, 0):
+    """to: an open file. A connection can break: five attempts, with longer and longer breaks"""
+    for left in (4, 3, 2, 1, 0):
         try:
             to.seek(0)
             to.truncate()
@@ -33,7 +33,7 @@ def download(url, to):
         except (OSError, http.client.HTTPException) as e:
             if not left:
                 raise T.ToolError(f'Cannot download {url}: {e}')
-            time.sleep(2)
+            time.sleep(3 * 2 ** (4 - left))                     # 3, 6, 12, 24 seconds
 
 
 def get(name, cache, given=None):
