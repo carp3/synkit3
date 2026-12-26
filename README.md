@@ -72,5 +72,8 @@ have any licence you like. Two small files come from LLVM's libc++ and keep its 
 ([LICENSE-APACHE-2.0-LLVM.txt](LICENSE-APACHE-2.0-LLVM.txt)): `sdk/src/cxxchars.cpp` and `sdk/include/cxx/__config_site`. Apps also contain parts of LLVM's libc++ (Apache-2.0 with LLVM exception) and Qt headers
 (LGPL); see [NOTICE](NOTICE).
 
-synkit3 is an independent hobby project. It is not connected with or endorsed by Ford, BlackBerry QNX or The Qt Company.
-It contains no Ford or QNX files.
+## Legal
+
+synkit3 is an independent hobby project. It is **not affiliated with, endorsed by or sponsored by Ford Motor Company, BlackBerry Limited (QNX) or
+The Qt Company**. It contains no Ford or QNX files, program code, firmware or documents. Use only firmware you have a right to use, and do not
+pass on `out/`. More in [Legal](docs/legal.md).

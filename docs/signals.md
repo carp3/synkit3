@@ -24,7 +24,7 @@ Connections { target: car; onSignalsChanged: fuel.text = car.value("FuelLvl_Pc_D
 
 ## The list
 
-**[All 1,331 signal names](signal-names.txt)**, with a filter. On your computer the same list also says which values a signal can have:
+The names are not published here. After setup with a firmware package your computer has the list, made from your own copy:
 
 ```bash
 synkit signals                  # all of them

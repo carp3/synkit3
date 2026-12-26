@@ -10,7 +10,7 @@ async function look() {
   const found = [];
   for (const [title, url, where, text] of entries) {
     const t = title.toLowerCase(), all = `${t} ${where} ${text}`.toLowerCase();
-    if (words.every(w => all.includes(w))) found.push([(where === 'Signal' ? 4 : 0) + (words.every(w => t.includes(w)) ? 0 : 2) + (t.startsWith(words[0]) ? 0 : 1), title, url, where, text]);
+    if (words.every(w => all.includes(w))) found.push([(words.every(w => t.includes(w)) ? 0 : 2) + (t.startsWith(words[0]) ? 0 : 1), title, url, where, text]);
   }
   found.sort((a, b) => a[0] - b[0] || a[1].length - b[1].length);
   hits.replaceChildren(...found.slice(0, 12).map(([, title, url, where, text]) => {
@@ -38,21 +38,6 @@ find.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.find') || e.target.closest('#hits a')) hits.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); find.focus(); } });
-
-// the list of signals: show the rows that have all the words; the address keeps them, so a filtered list can be passed on
-const filter = document.getElementById('filter');
-if (filter) {
-  const rows = [...document.querySelectorAll('#signals tbody tr')].map(r => [r, r.textContent.toLowerCase()]), count = document.getElementById('count');
-  const sift = () => {
-    const words = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let n = 0;
-    for (const [row, text] of rows) { const on = words.every(w => text.includes(w)); row.hidden = !on; n += on; }
-    count.textContent = words.length ? `${n.toLocaleString('en')} of ${rows.length.toLocaleString('en')} signals` : `${n.toLocaleString('en')} signals`;
-  };
-  filter.value = new URLSearchParams(location.search).get('q') ?? '';
-  filter.addEventListener('input', () => { sift(); history.replaceState(null, '', filter.value ? '?q=' + encodeURIComponent(filter.value) : location.pathname); });
-  if (filter.value) sift();
-}
 
 const show = on => { document.body.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); };
 menu.addEventListener('click', () => show(!document.body.classList.contains('menu')));

@@ -25,7 +25,7 @@ def _command():
 
 
 COMMAND = _command()
-VERSION = '0.2.0'
+VERSION = '0.2.1'
 SETUP = '0.1.0'                     # the version whose setup is still good; raise it when setup makes something different
 
 ARCH = ['-target', 'armv7-none-eabi', '-march=armv7-a', '-mtune=cortex-a15', '-mfloat-abi=softfp', '-mfpu=vfpv3-d16',

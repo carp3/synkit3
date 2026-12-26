@@ -127,7 +127,7 @@ def signals(a):
     f = T.OUT / 'signals.json'
     table = json.loads(f.read_text()) if f.exists() else []
     if not table:
-        raise T.ToolError(f'The signals are read from a SYNC 3 firmware package:  {T.COMMAND} setup PACKAGE\nTheir names alone are in docs/signal-names.txt.')
+        raise T.ToolError(f'The signals are read from a SYNC 3 firmware package:  {T.COMMAND} setup PACKAGE')
     words, n = [w.lower() for w in a.word], 0
     for m in table:
         for s in sorted(m['signals'], key=lambda s: s['name']):

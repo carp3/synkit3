@@ -22,3 +22,6 @@ If you did not want synkit in your PATH, use "command window.cmd" here. The guid
 To move to a newer version, unpack it into a new folder and run its setup.cmd. Your apps are your own folders; keep them
 outside of this one. To remove synkit3, type
 synkit path --remove and delete the folder.
+
+synkit3 is an independent hobby project, not affiliated with, endorsed by or sponsored by Ford or QNX. It contains no files of
+theirs. Use only firmware you have a right to use, and do not pass on the folder out. More in docs\legal.md.

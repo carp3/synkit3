@@ -42,4 +42,4 @@ linker needs only names. `setup` makes 13 empty libraries from the lists in `too
 it one. The lists hold what synkit3's headers offer and what both tested firmware versions have. If the linker says "undefined symbol"
 for a function that the unit does have, set up with a firmware package, or add the name to the list. LLVM's clang compiles for the unit's ARM processor. Qt's
 headers and its moc tool come from Qt's own source package, whose checksum is verified. All results stay in `out/`.
-**Do not publish `out/`** if you set up with a firmware package: a part of it is made from Ford's firmware.
+**Do not publish `out/`** if you set up with a firmware package: a part of it is made from Ford's firmware. See [Legal](legal.md).

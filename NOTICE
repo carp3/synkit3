@@ -1,7 +1,8 @@
 synkit3
 Copyright 2026 synkit3 contributors
 
-This repository contains no files from Ford, QNX or Qt.
+This repository contains no files from Ford, QNX or Qt. synkit3 is not affiliated with, endorsed by or sponsored by any of
+them. See docs/legal.md.
 
 * tools/firmware.py contains the firmware readers of synemu3 (https://github.com/carp3/synemu3, GPL-2.0-or-later), shortened.
 * tools/names/ lists names of functions in the unit's libraries, so that apps can be linked against them. No code, no
