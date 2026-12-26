@@ -32,7 +32,7 @@ synkit signals 3b4              # those of one CAN message
 Each line has the name, the CAN message it comes in, and its values:
 
 ```
-FuelLvl_Pc_DsplyEng                  424   number, scaled
+FuelLvl_Pc_Dsply                     434   number, scaled
 ```
 
 **The list is not on this website**, because the names are Ford's. Setup makes it from your own firmware package. Please do not publish the files
