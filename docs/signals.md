@@ -19,24 +19,20 @@ Connections { target: car; onSignalsChanged: fuel.text = car.value("FuelLvl_Pc_D
 * **All of it is inside your executable.** Nothing is installed on the unit or changed there, no other program is needed, and it
   works without a window too. It only listens; nothing is sent to the car.
 
-## Where is the list?
+## The list
 
-On your computer, once setup has run. It has 1,394 signals, and you search it by words:
+**[All 1,331 signal names](signal-names.txt)**, with a filter. On your computer the same list also says which values a signal can have:
 
 ```bash
 synkit signals                  # all of them
 synkit signals tire press       # those with both words in the name
 synkit signals 3b4              # those of one CAN message
 ```
-
-Each line has the name, the CAN message it comes in, and its values:
-
 ```
 FuelLvl_Pc_Dsply                     434   number, scaled
 ```
 
-**The list is not on this website**, because the names are Ford's. Setup makes it from your own firmware package. Please do not publish the files
-`out/signals.*` either.
+That is the name, the CAN message it comes in, and its values. Some names come in several messages, so there are 1,394 signals in all.
 
 ## What to expect
 

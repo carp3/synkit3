@@ -17,7 +17,7 @@ GITHUB = 'https://github.com/carp3/synkit3'
 VERSION = re.search(r"VERSION = '([\d.]+)'", (ROOT / 'tools/toolchain.py').read_text())[1]
 
 START = [('start', 'Get started'), ('runtime', 'What works on the unit'), ('commands', 'Commands and project files'), ('install', 'Installing on a unit')]
-GUIDES = [('car-data', 'Car data'), ('signals', 'All car signals'), ('can', 'CAN messages'), ('usb', 'USB devices'), ('audio', 'Sound'), ('qml', 'QML reference')]
+GUIDES = [('car-data', 'Car data'), ('signals', 'Car signals by name'), ('signal-names', 'List of all signals'), ('can', 'CAN messages'), ('usb', 'USB devices'), ('audio', 'Sound'), ('qml', 'QML reference')]
 EXAMPLES = {
     'hello': ('hello', 'The smallest app with a QML screen and a C++ class behind it.', 'hello.png'),
     'dashboard': ('dashboard', 'Speed, compass, position, buttons, temperature and parking sensors, in QML only.', 'dashboard.png'),
@@ -93,6 +93,8 @@ def target(url, base):
         sys.exit(f'{base}: no such file: {url}')
     if m := re.fullmatch(r'docs/([\w-]+)\.md', rel):
         return m[1] + '.html' + ('#' + anchor if anchor else '')
+    if rel == 'docs/signal-names.txt':
+        return 'signal-names.html'
     if m := re.fullmatch(r'examples/(\w+)', rel):
         return f'example-{m[1]}.html'
     return f'{GITHUB}/{"tree" if f.is_dir() else "blob"}/main/{rel}'
@@ -365,6 +367,20 @@ def doc(title, body, toc, address, source=None):
     shell(f'{title} - synkit3', f'<main><article>{body}{edit}</article>{side}</main>', address)
 
 
+def signal_page():
+    rows = [line.split() for line in (ROOT / 'docs/signal-names.txt').read_text().splitlines() if line[0] != '#']
+    body = (f'<h1>List of all signals</h1><p class="lead">{len(rows):,} names for <a href="{names["synkit_signal"]}"><code>synkit_signal()</code></a> and '
+            '<a href="qml.html#watch"><code>car.watch()</code></a>, and the CAN messages they come in.</p>'
+            '<p>No car sends all of them, and nobody has written down what they mean. <a href="signals.html">Car signals by name</a> says how to find out.</p>'
+            '<div class="filter"><input id="filter" type="search" placeholder="Words of a name, or a CAN message: tire press, door, 3B4" aria-label="Filter the signals" autocomplete="off">'
+            f'<p id="count" role="status">{len(rows):,} signals</p></div>'
+            '<table id="signals"><thead><tr><th>Name</th><th>CAN message</th></tr></thead><tbody>'
+            + ''.join(f'<tr id="{n}"><td><code>{n}</code></td><td><code>{" ".join(ids)}</code></td></tr>' for n, *ids in rows) + '</tbody></table>')
+    doc('List of all signals', body, [], 'signal-names.html', 'docs/signal-names.txt')
+    search.append(['List of all signals', 'signal-names.html', 'Guide', 'door, tire, light, fuel, engine, climate'])
+    search.extend([n, f'signal-names.html#{n}', 'Signal', 'CAN message ' + ' '.join(ids)] for n, *ids in rows)
+
+
 def check():
     """every link inside the website must lead somewhere"""
     pages = {p.name: p.read_text(encoding='utf-8') for p in OUT.glob('*.html')}
@@ -393,6 +409,8 @@ def main():
         shutil.copy(HERE / f, OUT / f)
     register()
     for key, title in START + GUIDES:
+        if key == 'signal-names':
+            continue
         source = ROOT / f'docs/{key}.md'
         body, heads = markdown(source.read_text(encoding='utf-8'), source.parent)
         doc(title, body, heads[1:], f'{key}.html', f'docs/{key}.md')
@@ -414,6 +432,7 @@ def main():
             body += f'<h2 id="{slug(name)}">{name}</h2>' + block(f.read_text(encoding='utf-8'), {'.qml': 'qml', '.c': 'c'}.get(f.suffix, 'cpp'))
         doc(title, body, toc, f'example-{key}.html', f'examples/{key}')
         search.append([title, f'example-{key}.html', 'Example', text])
+    signal_page()
     for g in API:
         title, body, toc = api_page(g)
         doc(title, body, toc, f'api-{g}.html')
