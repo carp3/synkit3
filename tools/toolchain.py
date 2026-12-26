@@ -25,7 +25,8 @@ def _command():
 
 
 COMMAND = _command()
-VERSION = '0.1.0'
+VERSION = '0.1.1'
+SETUP = '0.1.0'                     # the version whose setup is still good; raise it when setup makes something different
 
 ARCH = ['-target', 'armv7-none-eabi', '-march=armv7-a', '-mtune=cortex-a15', '-mfloat-abi=softfp', '-mfpu=vfpv3-d16',
         '-mno-unaligned-access']
@@ -111,7 +112,7 @@ def save_config(**kv):
 
 
 def need_setup():
-    if config().get('setup') != VERSION:
+    if config().get('setup') != SETUP:
         raise ToolError(f'Not set up yet. Run:  {COMMAND} setup PATH-TO-FIRMWARE-PACKAGE')
 
 

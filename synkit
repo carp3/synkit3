@@ -43,7 +43,7 @@ def setup(a):
     qt.setup(a.qt)
     print('3/3 synkit libraries')
     project.build_sdk(tools)
-    T.save_config(setup=T.VERSION, firmware=part)
+    T.save_config(setup=T.SETUP, firmware=part)
     print('synkit3 is ready.')
     import path
     path.ask()
@@ -130,7 +130,7 @@ def doctor(a):
     print('compiler  ' + T.run([t['clang'], '--version'], 'clang').splitlines()[0])
     print('linker    ' + t['lld'])
     c = T.config()
-    print('setup     ' + (f"done, firmware {c.get('firmware')}" if c.get('setup') == T.VERSION else f'not done: {T.COMMAND} setup PACKAGE'))
+    print('setup     ' + (f"done, firmware {c.get('firmware')}" if c.get('setup') == T.SETUP else f'not done: {T.COMMAND} setup PACKAGE'))
     import emulator
     try:
         print('emulator  ' + str(emulator.find()))

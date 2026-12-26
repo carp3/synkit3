@@ -14,7 +14,7 @@ ROOT = HERE.parent.parent
 OUT = ROOT / 'build/site'
 XML = ROOT / 'build/doxygen/xml'
 GITHUB = 'https://github.com/carp3/synkit3'
-VERSION = '0.1'
+VERSION = re.search(r"VERSION = '([\d.]+)'", (ROOT / 'tools/toolchain.py').read_text())[1]
 
 START = [('start', 'Get started'), ('runtime', 'What works on the unit'), ('commands', 'Commands and project files'), ('install', 'Installing on a unit')]
 GUIDES = [('car-data', 'Car data'), ('signals', 'All car signals'), ('can', 'CAN messages'), ('usb', 'USB devices'), ('audio', 'Sound'), ('qml', 'QML reference')]
