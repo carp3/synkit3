@@ -1,0 +1,278 @@
+# names of functions in libcpp.so.4 of SYNC 3; written by tools/names.py
+_ZN10__cxxabiv111__terminateEPFvvE
+_ZN10__cxxabiv112__unexpectedEPFvvE
+_ZN10__cxxabiv115__forced_unwindD0Ev
+_ZN10__cxxabiv115__forced_unwindD1Ev
+_ZN10__cxxabiv115__forced_unwindD2Ev
+_ZN10__cxxabiv116__enum_type_infoD0Ev
+_ZN10__cxxabiv116__enum_type_infoD1Ev
+_ZN10__cxxabiv116__enum_type_infoD2Ev
+_ZN10__cxxabiv117__array_type_infoD0Ev
+_ZN10__cxxabiv117__array_type_infoD1Ev
+_ZN10__cxxabiv117__array_type_infoD2Ev
+_ZN10__cxxabiv117__class_type_infoD0Ev
+_ZN10__cxxabiv117__class_type_infoD1Ev
+_ZN10__cxxabiv117__class_type_infoD2Ev
+_ZN10__cxxabiv117__pbase_type_infoD0Ev
+_ZN10__cxxabiv117__pbase_type_infoD1Ev
+_ZN10__cxxabiv117__pbase_type_infoD2Ev
+_ZN10__cxxabiv119__foreign_exceptionD0Ev
+_ZN10__cxxabiv119__foreign_exceptionD1Ev
+_ZN10__cxxabiv119__foreign_exceptionD2Ev
+_ZN10__cxxabiv119__pointer_type_infoD0Ev
+_ZN10__cxxabiv119__pointer_type_infoD1Ev
+_ZN10__cxxabiv119__pointer_type_infoD2Ev
+_ZN10__cxxabiv119__terminate_handlerE data
+_ZN10__cxxabiv120__function_type_infoD0Ev
+_ZN10__cxxabiv120__function_type_infoD1Ev
+_ZN10__cxxabiv120__function_type_infoD2Ev
+_ZN10__cxxabiv120__si_class_type_infoD0Ev
+_ZN10__cxxabiv120__si_class_type_infoD1Ev
+_ZN10__cxxabiv120__si_class_type_infoD2Ev
+_ZN10__cxxabiv120__unexpected_handlerE data
+_ZN10__cxxabiv121__vmi_class_type_infoD0Ev
+_ZN10__cxxabiv121__vmi_class_type_infoD1Ev
+_ZN10__cxxabiv121__vmi_class_type_infoD2Ev
+_ZN10__cxxabiv123__fundamental_type_infoD0Ev
+_ZN10__cxxabiv123__fundamental_type_infoD1Ev
+_ZN10__cxxabiv123__fundamental_type_infoD2Ev
+_ZN10__cxxabiv129__pointer_to_member_type_infoD0Ev
+_ZN10__cxxabiv129__pointer_to_member_type_infoD1Ev
+_ZN10__cxxabiv129__pointer_to_member_type_infoD2Ev
+_ZNKSt10bad_typeid4whatEv
+_ZNKSt13bad_exception4whatEv
+_ZNKSt8bad_cast4whatEv
+_ZNKSt9bad_alloc4whatEv
+_ZNKSt9exception4whatEv
+_ZNKSt9type_info10__do_catchEPKS_PPvj
+_ZNKSt9type_info11__do_upcastEPKN10__cxxabiv117__class_type_infoEPPv
+_ZNKSt9type_info14__is_pointer_pEv
+_ZNKSt9type_info15__is_function_pEv
+_ZNKSt9type_info6beforeERKS_
+_ZNKSt9type_infoeqERKS_
+_ZNSt10bad_typeidD0Ev
+_ZNSt10bad_typeidD1Ev
+_ZNSt10bad_typeidD2Ev
+_ZNSt13bad_exceptionD0Ev
+_ZNSt13bad_exceptionD1Ev
+_ZNSt13bad_exceptionD2Ev
+_ZNSt8bad_castD0Ev
+_ZNSt8bad_castD1Ev
+_ZNSt8bad_castD2Ev
+_ZNSt9bad_allocD0Ev
+_ZNSt9bad_allocD1Ev
+_ZNSt9bad_allocD2Ev
+_ZNSt9exception18_Set_raise_handlerEPFvRKS_E
+_ZNSt9exceptionD0Ev
+_ZNSt9exceptionD1Ev
+_ZNSt9exceptionD2Ev
+_ZNSt9type_infoD0Ev
+_ZNSt9type_infoD1Ev
+_ZNSt9type_infoD2Ev
+_ZSt10unexpectedv
+_ZSt13set_terminatePFvvE
+_ZSt18uncaught_exceptionv
+_ZSt7nothrow data
+_ZSt9terminatev
+_ZTIN10__cxxabiv115__forced_unwindE data
+_ZTIN10__cxxabiv116__enum_type_infoE data
+_ZTIN10__cxxabiv117__array_type_infoE data
+_ZTIN10__cxxabiv117__class_type_infoE data
+_ZTIN10__cxxabiv117__pbase_type_infoE data
+_ZTIN10__cxxabiv119__foreign_exceptionE data
+_ZTIN10__cxxabiv119__pointer_type_infoE data
+_ZTIN10__cxxabiv120__function_type_infoE data
+_ZTIN10__cxxabiv120__si_class_type_infoE data
+_ZTIN10__cxxabiv121__vmi_class_type_infoE data
+_ZTIN10__cxxabiv123__fundamental_type_infoE data
+_ZTIN10__cxxabiv129__pointer_to_member_type_infoE data
+_ZTIPKa data
+_ZTIPKb data
+_ZTIPKc data
+_ZTIPKd data
+_ZTIPKe data
+_ZTIPKf data
+_ZTIPKh data
+_ZTIPKi data
+_ZTIPKj data
+_ZTIPKl data
+_ZTIPKm data
+_ZTIPKs data
+_ZTIPKt data
+_ZTIPKv data
+_ZTIPKw data
+_ZTIPKx data
+_ZTIPKy data
+_ZTIPa data
+_ZTIPb data
+_ZTIPc data
+_ZTIPd data
+_ZTIPe data
+_ZTIPf data
+_ZTIPh data
+_ZTIPi data
+_ZTIPj data
+_ZTIPl data
+_ZTIPm data
+_ZTIPs data
+_ZTIPt data
+_ZTIPv data
+_ZTIPw data
+_ZTIPx data
+_ZTIPy data
+_ZTISt10bad_typeid data
+_ZTISt13bad_exception data
+_ZTISt8bad_cast data
+_ZTISt9bad_alloc data
+_ZTISt9exception data
+_ZTISt9type_info data
+_ZTIa data
+_ZTIb data
+_ZTIc data
+_ZTId data
+_ZTIe data
+_ZTIf data
+_ZTIh data
+_ZTIi data
+_ZTIj data
+_ZTIl data
+_ZTIm data
+_ZTIs data
+_ZTIt data
+_ZTIv data
+_ZTIw data
+_ZTIx data
+_ZTIy data
+_ZTSN10__cxxabiv115__forced_unwindE data
+_ZTSN10__cxxabiv116__enum_type_infoE data
+_ZTSN10__cxxabiv117__array_type_infoE data
+_ZTSN10__cxxabiv117__class_type_infoE data
+_ZTSN10__cxxabiv117__pbase_type_infoE data
+_ZTSN10__cxxabiv119__foreign_exceptionE data
+_ZTSN10__cxxabiv119__pointer_type_infoE data
+_ZTSN10__cxxabiv120__function_type_infoE data
+_ZTSN10__cxxabiv120__si_class_type_infoE data
+_ZTSN10__cxxabiv121__vmi_class_type_infoE data
+_ZTSN10__cxxabiv123__fundamental_type_infoE data
+_ZTSN10__cxxabiv129__pointer_to_member_type_infoE data
+_ZTSPKa data
+_ZTSPKb data
+_ZTSPKc data
+_ZTSPKd data
+_ZTSPKe data
+_ZTSPKf data
+_ZTSPKh data
+_ZTSPKi data
+_ZTSPKj data
+_ZTSPKl data
+_ZTSPKm data
+_ZTSPKs data
+_ZTSPKt data
+_ZTSPKv data
+_ZTSPKw data
+_ZTSPKx data
+_ZTSPKy data
+_ZTSPa data
+_ZTSPb data
+_ZTSPc data
+_ZTSPd data
+_ZTSPe data
+_ZTSPf data
+_ZTSPh data
+_ZTSPi data
+_ZTSPj data
+_ZTSPl data
+_ZTSPm data
+_ZTSPs data
+_ZTSPt data
+_ZTSPv data
+_ZTSPw data
+_ZTSPx data
+_ZTSPy data
+_ZTSSt10bad_typeid data
+_ZTSSt13bad_exception data
+_ZTSSt8bad_cast data
+_ZTSSt9bad_alloc data
+_ZTSSt9exception data
+_ZTSSt9type_info data
+_ZTSa data
+_ZTSb data
+_ZTSc data
+_ZTSd data
+_ZTSe data
+_ZTSf data
+_ZTSh data
+_ZTSi data
+_ZTSj data
+_ZTSl data
+_ZTSm data
+_ZTSs data
+_ZTSt data
+_ZTSv data
+_ZTSw data
+_ZTSx data
+_ZTSy data
+_ZTVN10__cxxabiv115__forced_unwindE data
+_ZTVN10__cxxabiv116__enum_type_infoE data
+_ZTVN10__cxxabiv117__array_type_infoE data
+_ZTVN10__cxxabiv117__class_type_infoE data
+_ZTVN10__cxxabiv117__pbase_type_infoE data
+_ZTVN10__cxxabiv119__foreign_exceptionE data
+_ZTVN10__cxxabiv119__pointer_type_infoE data
+_ZTVN10__cxxabiv120__function_type_infoE data
+_ZTVN10__cxxabiv120__si_class_type_infoE data
+_ZTVN10__cxxabiv121__vmi_class_type_infoE data
+_ZTVN10__cxxabiv123__fundamental_type_infoE data
+_ZTVN10__cxxabiv129__pointer_to_member_type_infoE data
+_ZTVSt10bad_typeid data
+_ZTVSt13bad_exception data
+_ZTVSt8bad_cast data
+_ZTVSt9bad_alloc data
+_ZTVSt9exception data
+_ZTVSt9type_info data
+_ZdaPv
+_ZdaPvRKSt9nothrow_t
+_ZdaPvS_
+_ZdlPv
+_ZdlPvRKSt9nothrow_t
+_ZdlPvS_
+_Znaj
+_ZnajRKSt9nothrow_t
+_Znwj
+_ZnwjRKSt9nothrow_t
+__cxa_allocate_dependent_exception
+__cxa_allocate_exception
+__cxa_bad_cast
+__cxa_bad_typeid
+__cxa_begin_catch
+__cxa_begin_cleanup
+__cxa_call_terminate
+__cxa_call_unexpected
+__cxa_current_exception_type
+__cxa_demangle
+__cxa_end_catch
+__cxa_end_cleanup
+__cxa_free_dependent_exception
+__cxa_free_exception
+__cxa_get_exception_ptr
+__cxa_get_globals
+__cxa_get_globals_fast
+__cxa_guard_abort
+__cxa_guard_acquire
+__cxa_guard_release
+__cxa_pure_virtual
+__cxa_rethrow
+__cxa_throw
+__cxa_type_match
+__cxa_vec_cctor
+__cxa_vec_cleanup
+__cxa_vec_ctor
+__cxa_vec_delete
+__cxa_vec_delete2
+__cxa_vec_delete3
+__cxa_vec_dtor
+__cxa_vec_new
+__cxa_vec_new2
+__cxa_vec_new3
+__dynamic_cast
+__gxx_personality_v0

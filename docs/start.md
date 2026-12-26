@@ -2,11 +2,9 @@
 
 From nothing to your own app in the emulator. It takes about ten minutes, most of it waiting.
 
-You need two things that are not part of synkit3:
-
-* **A SYNC 3 firmware package**, NU5T-14G381-AE or -AD. synkit3 reads from it which functions the unit offers. The download links are
-  in the [list of CyanLabs](https://cyanlabs.net/fhub/sync3/sw-db/?ivsu=NU5T-14G381-AE).
-* **[synemu3](https://github.com/carp3/synemu3)** 0.13 or newer, an emulator of the unit, to try your app. It uses the same firmware package.
+To build an app you need nothing but synkit3. To try it without a car you also need
+**[synemu3](https://github.com/carp3/synemu3)** 0.13 or newer, an emulator of the unit. It runs Ford's software, so it needs a SYNC 3 firmware
+package, NU5T-14G381-AE or -AD. The download links are in the [list of CyanLabs](https://cyanlabs.net/fhub/sync3/sw-db/?ivsu=NU5T-14G381-AE).
 
 ## 1. Install the tools
 
@@ -34,13 +32,18 @@ cd synkit3
 
 ## 2. Set it up, once
 
-Give it your firmware package: the `.tar.gz`, the zip it came in, or its folder.
+```bash
+./synkit setup
+```
+
+On Windows double-click `setup.cmd`.
+
+If you have a firmware package, give it to setup: the `.tar.gz`, the zip it came in, or its folder. Then your apps can also read
+[the car's signals by name](signals.md). You can do this at any time later.
 
 ```bash
 ./synkit setup ~/Downloads/NU5T-14G381-AE_1778770590000.TAR.GZ
 ```
-
-On Windows drag the package onto `setup.cmd`.
 
 Setup asks two things: where synemu3 is, if it does not find it, and whether `synkit` shall work in every folder. If you say yes, it adds a folder to
 your PATH (Windows) or makes a link in `~/.local/bin` (macOS, Linux). `synkit path` does that later, `synkit path --remove` undoes it.

@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """synkit3: build apps for Ford SYNC 3 with free tools.
 
-  ./synkit setup PACKAGE [--qt FILE]     once: read your firmware package, fetch Qt's headers, build the libraries
+  ./synkit setup [--qt FILE]             once: fetch Qt's headers and build the libraries
+  ./synkit setup PACKAGE                 the same with your SYNC 3 firmware package: adds the car's signals by name
   ./synkit new TEMPLATE FOLDER           start an app: qml, qt (C++ and QML) or gles (C and OpenGL ES 2)
   ./synkit build [FOLDER] [--verbose]    build it (--verbose shows every command)
   ./synkit run [FOLDER] [--emulator DIR] build it and run it on a unit in synemu3
@@ -29,7 +30,8 @@ from firmware import FirmwareError
 
 def setup(a):
     import emulator, fetch, firmware, project, qt
-    firmware.find_package(a.package)                         # a wrong path must not undo an earlier setup
+    if a.package: firmware.find_package(a.package)           # a wrong path must not undo an earlier setup
+    before = T.config()
     if shutil.disk_usage(T.ROOT).free < 4 << 30:
         raise T.ToolError('Setup needs 4 GB of free disk space (most of it only for a moment).')
     emulator.ask()
@@ -37,14 +39,24 @@ def setup(a):
     if not T.BUNDLED and sys.platform != 'darwin':
         print('0/3 compiler')
     tools = fetch.compiler()
-    print('1/3 firmware')
-    part = project.setup_firmware(tools, a.package, a.keep_image)
+    print('1/3 ' + ('firmware' if a.package else "the unit's libraries"))
+    if a.package:
+        part = project.setup_firmware(tools, a.package, a.keep_image)
+    elif before.get('firmware') and (T.OUT / 'signals.c').exists() and all((T.STUBS / n).exists() for n in project.LIBS):
+        part = before['firmware']                            # set up with a firmware before: nothing gets lost
+        print(f'  as read from firmware {part} before')
+    else:
+        part = None
+        project.setup_names(tools)
+        project.make_signals(False)
     print('2/3 Qt 5.6.3 headers and moc')
     qt.setup(a.qt)
     print('3/3 synkit libraries')
     project.build_sdk(tools)
     T.save_config(setup=T.SETUP, firmware=part)
     print('synkit3 is ready.')
+    if not part:
+        print(f"Everything works except the car's signals by name (docs/signals.md). They need a firmware package:  {T.COMMAND} setup PACKAGE")
     import path
     path.ask()
     print('Next, in the folder where your app shall be:  synkit new qml my-app' if path.added() else
@@ -113,10 +125,11 @@ def stop(a):
 def signals(a):
     import json
     f = T.OUT / 'signals.json'
-    if not f.exists():
-        raise T.ToolError(f'No list yet: {T.COMMAND} setup PACKAGE')
+    table = json.loads(f.read_text()) if f.exists() else []
+    if not table:
+        raise T.ToolError(f'The signals are read from a SYNC 3 firmware package:  {T.COMMAND} setup PACKAGE\nTheir names alone are in docs/signal-names.txt.')
     words, n = [w.lower() for w in a.word], 0
-    for m in json.loads(f.read_text()):
+    for m in table:
         for s in sorted(m['signals'], key=lambda s: s['name']):
             if all(w in f"{s['name']} {m['id']:03x}".lower() for w in words):
                 n += 1
@@ -130,7 +143,7 @@ def doctor(a):
     print('compiler  ' + T.run([t['clang'], '--version'], 'clang').splitlines()[0])
     print('linker    ' + t['lld'])
     c = T.config()
-    print('setup     ' + (f"done, firmware {c.get('firmware')}" if c.get('setup') == T.SETUP else f'not done: {T.COMMAND} setup PACKAGE'))
+    print('setup     ' + (('done, firmware ' + c['firmware'] if c.get('firmware') else "done, without a firmware package: the car's signals by name are not available") if c.get('setup') == T.SETUP else f'not done: {T.COMMAND} setup'))
     import emulator
     try:
         print('emulator  ' + str(emulator.find()))
@@ -142,7 +155,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.replace('./synkit', T.COMMAND), formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS)
     ap.add_argument('--version', action='version', version='synkit3 ' + T.VERSION)
     sub = ap.add_subparsers(dest='cmd', metavar='')
-    s = sub.add_parser('setup'); s.add_argument('package'); s.add_argument('--qt', help='Qt source package already downloaded'); s.add_argument('--keep-image', action='store_true'); s.set_defaults(f=setup)
+    s = sub.add_parser('setup'); s.add_argument('package', nargs='?', help='SYNC 3 firmware package: .tar.gz, .zip or folder'); s.add_argument('--qt', help='Qt source package already downloaded'); s.add_argument('--keep-image', action='store_true'); s.set_defaults(f=setup)
     s = sub.add_parser('new'); s.add_argument('template'); s.add_argument('folder'); s.set_defaults(f=new)
     s = sub.add_parser('build'); s.add_argument('folder', nargs='?', default='.'); s.add_argument('-v', '--verbose', action='store_true'); s.set_defaults(f=build)
     s = sub.add_parser('run'); s.add_argument('folder', nargs='?', default='.'); s.add_argument('-v', '--verbose', action='store_true'); s.add_argument('--emulator'); s.add_argument('--seconds', type=float, help='show output this long, then leave the app running'); s.set_defaults(f=run)

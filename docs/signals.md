@@ -19,6 +19,9 @@ Connections { target: car; onSignalsChanged: fuel.text = car.value("FuelLvl_Pc_D
 * **All of it is inside your executable.** Nothing is installed on the unit or changed there, no other program is needed, and it
   works without a window too. It only listens; nothing is sent to the car.
 
+* **It needs a firmware package at setup**: `synkit setup PACKAGE`. synkit3 reads from it where each value is in a message. Without it these
+  functions know no signals and every value stays unknown; [speed, gear, GPS and the rest](car-data.md) and [CAN messages](can.md) work.
+
 ## The list
 
 **[All 1,331 signal names](signal-names.txt)**, with a filter. On your computer the same list also says which values a signal can have:

@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: python3 tools/check.py
+      - run: ./synkit setup < /dev/null && ./synkit package examples/hello      # the way a new user starts
   package:
     runs-on: ubuntu-24.04
     steps:
@@ -54,7 +55,9 @@ jobs:
           powershell -NoProfile -Command "Expand-Archive dist\synkit3-windows.zip 'a folder'" || exit /b 1
           cd "a folder\synkit3-windows"
           call synkit.cmd doctor || exit /b 1
-          python\python.exe -X utf8 tools\check.py
+          python\python.exe -X utf8 tools\check.py || exit /b 1
+          call synkit.cmd setup < nul || exit /b 1
+          call synkit.cmd package examples\hello
   release:
     needs: [check, windows]
     if: startsWith(github.ref, 'refs/tags/v')

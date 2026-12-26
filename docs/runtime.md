@@ -37,7 +37,9 @@ mathematics: 55 headers in `sdk/include/libc`.
 
 ## How it works
 
-`setup` reads 13 libraries from your firmware package and makes empty ones with the same function names. The linker needs
-only those names; on the unit the app uses the real libraries. LLVM's clang compiles for the unit's ARM processor. Qt's
+An app does not contain the unit's libraries, only the names of the functions it calls; on the unit it uses the real ones. So the
+linker needs only names. `setup` makes 13 empty libraries from the lists in `tools/names/`, or from your firmware package if you give
+it one. The lists hold what synkit3's headers offer and what both tested firmware versions have. If the linker says "undefined symbol"
+for a function that the unit does have, set up with a firmware package, or add the name to the list. LLVM's clang compiles for the unit's ARM processor. Qt's
 headers and its moc tool come from Qt's own source package, whose checksum is verified. All results stay in `out/`.
-**Do not publish `out/`**: it is made from Ford's firmware.
+**Do not publish `out/`** if you set up with a firmware package: a part of it is made from Ford's firmware.

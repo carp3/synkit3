@@ -2,10 +2,11 @@ synkit3 for Windows
 ===================
 
 Everything is in this folder: compiler, Qt's headers and Python. Nothing gets installed in Windows, and setup needs no internet.
-You need 64 bit Windows 10 or 11, 4 GB of free space, and your own SYNC 3 firmware package.
+You need 64 bit Windows 10 or 11 and 4 GB of free space.
 
 1. Unpack the zip into a folder with a short path, for example C:\synkit3.
-2. Drag your firmware package (NU5T-14G381-AE or -AD, as .tar.gz, .zip or folder) onto setup.cmd. It takes a few minutes, once.
+2. Double-click setup.cmd. It takes a few minutes, once. If you have a SYNC 3 firmware package (NU5T-14G381-AE or -AD, as .tar.gz,
+   .zip or folder), drag it onto setup.cmd instead: then apps can also read the car's signals by name.
    If Windows shows "Windows protected your PC": More info, Run anyway. The programs are not signed.
    At the end it asks whether synkit shall work in every folder (it adds the folder bin to your PATH).
 3. Open a new command window in the folder where you keep your projects and type:

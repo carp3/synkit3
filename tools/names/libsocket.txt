@@ -1,0 +1,37 @@
+# names of functions in libsocket.so.3 of SYNC 3; written by tools/names.py
+__cmsg_alignbytes
+accept
+bind
+connect
+freeaddrinfo
+freeifaddrs
+gai_strerror
+getaddrinfo
+gethostbyaddr
+gethostbyname
+getifaddrs
+getnameinfo
+getpeername
+getprotobyname
+getprotobynumber
+getservbyname
+getservbyport
+getsockname
+getsockopt
+h_errno data
+herror
+hstrerror
+if_indextoname
+if_nametoindex
+inet_ntoa
+listen
+recv
+recvfrom
+recvmsg
+send
+sendmsg
+sendto
+setsockopt
+shutdown
+socket
+socketpair

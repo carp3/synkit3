@@ -128,13 +128,14 @@ int main(int argc, char **argv) {
     static synkit_usb_device usb[SYNKIT_USB_MAX]; int devices = synkit_usb_list(usb, SYNKIT_USB_MAX); CHECK(devices >= 0 && devices <= SYNKIT_USB_MAX && synkit_usb_list(usb, 0) == 0);
     bool sound = true; for (int i = 0; i < synkit_usb_list(usb, SYNKIT_USB_MAX); i++) { sound = sound && usb[i].vendor > 0 && usb[i].bus > 0 && usb[i].number > 0 && usb[i].folders <= SYNKIT_USB_FOLDERS; for (int k = 0; k < usb[i].folders; k++) sound = sound && usb[i].folder[k].path[0] == '/' && access(usb[i].folder[k].path, R_OK) == 0; }
     CHECK(sound); CHECK(!strcmp(synkit_usb_type_name(SYNKIT_USB_STORAGE), "storage") && !strcmp(synkit_usb_type_name(SYNKIT_USB_OTHER), "other") && !strcmp(synkit_usb_type_name((synkit_usb_type)99), "unknown"));
-    // by name, from the table `synkit setup` made: message 0x109, whichever signal of it comes first
+    // by name, from the table `synkit setup` made from a firmware package (without one it is empty): message 0x109, whichever signal of it comes first
     int mine = -1; for (int i = 0; i < synkit_signal_count() && mine < 0; i++) if (synkit_signal_message(i) == 0x109) mine = i;
-    CHECK(mine >= 0); CHECK(synkit_signal_name(-1)[0] == 0 && synkit_signal_name(synkit_signal_count())[0] == 0);
+    bool table = synkit_signal_count() > 0; if (!table) printf("no signals by name: set up without a firmware package\n");
+    CHECK(mine >= 0 || !table); CHECK(synkit_signal_name(-1)[0] == 0 && synkit_signal_name(synkit_signal_count())[0] == 0);
     CHECK(synkit_signal_watch("no such signal") == -1); CHECK(synkit_signal(synkit_signal_name(mine), -7) == -7);
-    CHECK(synkit_signal_watch(synkit_signal_name(mine)) >= 1);
-    for (int i = 0; i < 50 && synkit_signal(synkit_signal_name(mine), -7) == -7; i++) usleep(100000);
-    CHECK(synkit_signal(synkit_signal_name(mine), -7) >= 0); CHECK(synkit_signal_changes() > 0); CHECK(synkit_signal("no such signal", 5) == 5);
+    CHECK(synkit_signal_watch(synkit_signal_name(mine)) >= 1 || !table);
+    for (int i = 0; i < 50 && table && synkit_signal(synkit_signal_name(mine), -7) == -7; i++) usleep(100000);
+    CHECK(synkit_signal(synkit_signal_name(mine), -7) >= 0 || !table); CHECK(synkit_signal_changes() > 0 || !table); CHECK(synkit_signal("no such signal", 5) == 5);
     bool sensors = true; for (int v : c.parking) sensors = sensors && v >= SYNKIT_UNKNOWN && v <= 7;
     CHECK(c.night >= 0 && c.night <= 1 && c.miles >= 0 && c.miles <= 1 && c.parking_aid >= 0); CHECK(strlen(c.language) == 5 && strlen(c.country) == 2 && strlen(c.vehicle_name) > 3 && c.vehicle_name[0] != ' ');
     CHECK(sensors); CHECK(c.outside_temperature >= -40 && c.outside_temperature < 87);

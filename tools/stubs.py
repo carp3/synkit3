@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Link stubs: libraries with the names of the firmware's functions and no code. The linker needs only the names;
-on the unit the loader binds to the real libraries. Made on the user's machine, never distributed."""
+"""Link stubs: libraries with the names of the unit's functions and no code. The linker needs only the names;
+on the unit the loader binds to the real libraries. The names come from tools/names/ or from the user's firmware."""
 import re, subprocess
 import elf
 
@@ -16,8 +16,9 @@ CXX_RUNTIME = re.compile(
     r'_ZSt(9terminatev|13set_terminate|7nothrow|18uncaught_exception|10unexpected))')
 
 
-def make(clang, lld, soname, data, outdir):
-    seen, text, objs = set(), ['.syntax unified', '.text'], ['.data', '.balign 8']
+def usable(soname, data):
+    """-> [(name, is a variable, weak, size)] of a library of the firmware"""
+    seen, out = set(), []
     for s in elf.read(data)['symbols']:
         n = s['name']
         if not s['defined'] or not n or n in seen or n in LINKER_NAMES or s['type'] not in (0, 1, 2, 10):
@@ -25,9 +26,21 @@ def make(clang, lld, soname, data, outdir):
         if soname.startswith('libcpp') and not CXX_RUNTIME.match(n):
             continue
         seen.add(n)
-        bind = '.weak' if s['weak'] else '.globl'
-        if s['type'] == 1:
-            size = max(s['size'], 1)
+        out.append((n, s['type'] == 1, s['weak'], max(s['size'], 1)))
+    return out
+
+
+def listed(file):
+    """the same from a list in tools/names/"""
+    lines = [x.split() for x in file.read_text().splitlines() if x and not x.startswith('#')]
+    return [(x[0], len(x) > 1, False, 8) for x in lines]
+
+
+def make(clang, lld, soname, names, outdir):
+    text, objs = ['.syntax unified', '.text'], ['.data', '.balign 8']
+    for n, variable, weak, size in names:
+        bind = '.weak' if weak else '.globl'
+        if variable:
             objs += [f'{bind} "{n}"', f'.type "{n}",%object', f'.size "{n}",{size}', f'"{n}": .space {size}']
         else:
             text += [f'{bind} "{n}"', f'.type "{n}",%function', f'"{n}": .word 0']
@@ -38,4 +51,3 @@ def make(clang, lld, soname, data, outdir):
                     '-o', str(outdir / soname), str(obj)], check=True)
     asm.unlink()
     obj.unlink()
-    return len(seen)

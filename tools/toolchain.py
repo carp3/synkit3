@@ -83,7 +83,7 @@ def find_tools():
     else:
         llvm = COMPILER if (COMPILER / 'bin').is_dir() else _brew('llvm')
     if not llvm or not (llvm / ('bin/clang' + EXE)).exists():
-        raise ToolError('LLVM is missing. ' + ('Install it with:  brew install llvm lld' if sys.platform == 'darwin' else f'Get it with:  {COMMAND} setup PATH-TO-FIRMWARE-PACKAGE'))
+        raise ToolError('LLVM is missing. ' + ('Install it with:  brew install llvm lld' if sys.platform == 'darwin' else f'Get it with:  {COMMAND} setup'))
     lld = llvm / ('bin/ld.lld' + EXE)
     if not lld.exists():
         lld = (_brew('lld') or Path('/none')) / 'bin/ld.lld'
@@ -113,7 +113,7 @@ def save_config(**kv):
 
 def need_setup():
     if config().get('setup') != SETUP:
-        raise ToolError(f'Not set up yet. Run:  {COMMAND} setup PATH-TO-FIRMWARE-PACKAGE')
+        raise ToolError(f'Not set up yet. Run:  {COMMAND} setup')
 
 
 def include_flags(t, cxx, qt):

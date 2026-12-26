@@ -4,6 +4,8 @@ Copyright 2026 synkit3 contributors
 This repository contains no files from Ford, QNX or Qt.
 
 * tools/firmware.py contains the firmware readers of synemu3 (https://github.com/carp3/synemu3, GPL-2.0-or-later), shortened.
+* tools/names/ lists names of functions in the unit's libraries, so that apps can be linked against them. No code, no
+  addresses and no other data of the libraries is in it.
 * sdk/include/libc holds declarations written for this project from public documentation and from tests on the unit.
   Numbers, sizes and function types were compared with the system's own so that they match. No text was copied from QNX headers.
 * sdk/src/cxxrt.cpp, cxxthread.cpp, cxxsync20.cpp and cxxwide.cpp implement functions that the headers of LLVM's libc++ expect.

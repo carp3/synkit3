@@ -1,7 +1,7 @@
 # synkit3
 
-Write your own apps for Ford SYNC 3 in QML, C++ or C, on macOS, Linux or Windows. You need no QNX software, licence or account, only your
-own copy of a SYNC 3 firmware package.
+Write your own apps for Ford SYNC 3 in QML, C++ or C, on macOS, Linux or Windows. You need no QNX software, licence or
+account, and no firmware.
 
 **[Documentation](https://carp3.github.io/synkit3/)** | **[Get started](docs/start.md)** | **[Download for Windows](https://github.com/carp3/synkit3/releases)**
 
@@ -17,7 +17,7 @@ Window {
 }
 ```
 ```bash
-./synkit setup NU5T-14G381-AE_1778770590000.TAR.GZ      # once
+./synkit setup                                          # once
 synkit new qml my-app                                   # in any folder
 synkit run my-app                                       # in the synemu3 emulator
 ```

@@ -7,6 +7,7 @@ from firmware import Firmware, TESTED
 
 LIBS = ['libc.so.3', 'libm.so.2', 'libsocket.so.3', 'libcpp.so.4', 'libasound.so.2', 'libscreen.so.1', 'libEGL.so.1',
         'libGLESv2.so.1', 'libQt5Core.so.5', 'libQt5Gui.so.5', 'libQt5Qml.so.5', 'libQt5Quick.so.5', 'libQt5Network.so.5']
+NAMES = Path(__file__).with_name('names')                     # libc.txt ...: written by tools/names.py
 SERVICE = 'VS_CANShadow'                                      # Ford's program that takes the car's messages apart
 NAME = re.compile(r'^[a-z][a-z0-9-]{0,30}$')
 HOOKS = ['g_PasLogParams', 'g_PasVersion', '_Z14PasOnDebugDumpPv', '_Z9PasOnStopPv', '_Z10PasOnStartPv', '_Z12PasOnDestroyPv',
@@ -24,7 +25,7 @@ def setup_firmware(tools, package, keep):
     shutil.rmtree(T.STUBS, ignore_errors=True)
     T.STUBS.mkdir(parents=True)
     for n in LIBS:
-        stubs.make(tools['clang'], tools['lld'], n, found[n], T.STUBS)
+        stubs.make(tools['clang'], tools['lld'], n, stubs.usable(n, found[n]), T.STUBS)
     print(f'  {len(LIBS)} libraries read')
     make_signals(found.get(SERVICE))
     if not keep:
@@ -32,15 +33,24 @@ def setup_firmware(tools, package, keep):
     return fw.part
 
 
+def setup_names(tools):
+    """without a firmware package: the names of the unit's functions come from tools/names/"""
+    shutil.rmtree(T.STUBS, ignore_errors=True)
+    T.STUBS.mkdir(parents=True)
+    for n in LIBS:
+        stubs.make(tools['clang'], tools['lld'], n, stubs.listed(NAMES / (n.split('.')[0] + '.txt')), T.STUBS)
+
+
 def make_signals(program):
-    """the car's signals: out/signals.c for the library, out/signals.json for `synkit signals`"""
+    """the car's signals: out/signals.c for the library, out/signals.json for `synkit signals`. False: there is no firmware"""
     try:
-        if program is None: raise arm.Fault('not in this firmware')
-        table = signals.extract(program)
+        if program is False: table = []
+        elif program is None: raise arm.Fault('not in this firmware')
+        else: table = signals.extract(program)
     except (arm.Fault, KeyError, ValueError, struct.error) as e:
         print(f"  the car's signals could not be read ({e}); everything else works"); table = []
     else:
-        print(f"  {sum(len(m['signals']) for m in table)} signals of the car in {sum(1 for m in table if m['signals'])} messages")
+        if program: print(f"  {sum(len(m['signals']) for m in table)} signals of the car in {sum(1 for m in table if m['signals'])} messages")
     T.OUT.mkdir(parents=True, exist_ok=True)
     (T.OUT / 'signals.json').write_text(json.dumps(table))
     (T.OUT / 'signals.c').write_text(signals.source(table))
@@ -55,7 +65,7 @@ def moc(header, out):
 def build_sdk(tools):
     src, obj = T.SDK / 'src', T.OUT / 'obj'
     shutil.rmtree(obj, ignore_errors=True)
-    if not (T.OUT / 'signals.c').exists(): make_signals(None)      # set up by an older synkit3
+    if not (T.OUT / 'signals.c').exists(): make_signals(False)     # set up by an older synkit3
     T.compile_all(tools, [(src / f, obj / (f + '.o')) for f in ('start.c', 'rt.c', 'tls.c', 'stop.c', 'gfx.c', 'audio.c', 'camera.c', 'usb.c', 'signals.c', 'car.cpp')])
     T.compile_all(tools, [(T.OUT / 'signals.c', obj / 'signals_table.c.o')], extra=['-I' + str(src)])
     hidden = ['-fvisibility=hidden', '-fvisibility-inlines-hidden']
@@ -72,6 +82,11 @@ def build_sdk(tools):
                        ('libsynkitcxx.a', streams),
                        ('libsynkitqml.a', ['qml.cpp.o', 'moc_qml_car.o']), ('libsynkitqmlmain.a', ['qml_main.cpp.o'])):
         T.run([tools['ar'], 'rcs', T.LIB / lib, *[obj / p for p in parts]], 'making ' + lib)
+
+
+def uses_signals(folder):
+    files = [f for d in ('src', 'files') for f in (folder / d).rglob('*') if f.suffix in ('.c', '.cpp', '.cc', '.cxx', '.h', '.qml', '.js')]
+    return any(re.search(r'\bsynkit_signal\w*\s*\(|\bcar\.(watch|value)\s*\(', f.read_text(errors='replace')) for f in files)
 
 
 def load(folder):
@@ -99,6 +114,8 @@ def build(folder):
     if not built.exists() or not llvm.current(tools) or any(f.stat().st_mtime > built.stat().st_mtime for f in T.SDK.rglob('*') if f.is_file()):
         print("synkit3's own library changed: building it again")
         build_sdk(tools)
+    firmware = T.config().get('firmware')
+    if not firmware and any(f.stat().st_mtime > (T.STUBS / LIBS[-1]).stat().st_mtime for f in NAMES.iterdir()): setup_names(tools)
     out = folder / 'build'
     qt = p['kind'] != 'native'
     srcdir = folder / 'src'
@@ -116,6 +133,9 @@ def build(folder):
                 rel = str(h.relative_to(srcdir)).replace('/', '_')
                 jobs.append((moc(h, obj / f'moc_{rel}.cpp'), obj / f'moc_{rel}.o'))
     flags = ['-I' + str(srcdir)] + [str(x) for x in p.get('flags', [])]
+    if not firmware and uses_signals(folder):
+        print("note: this app reads signals of the car by name. They stay unknown, because synkit3 was set up without a firmware package.\n"
+              f"      To get them:  {T.COMMAND} setup PACKAGE")
     T.compile_all(tools, jobs, qt=qt, extra=flags)
     stage = out / p['name']
     shutil.rmtree(stage, ignore_errors=True)

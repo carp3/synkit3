@@ -9,7 +9,7 @@ Windows `.\synkit`.
 
 | Command | |
 |---|---|
-| `synkit setup PACKAGE` | Once: reads your SYNC 3 firmware package (folder, `.tar.gz` or `.zip`), fetches Qt's headers and builds the libraries, and asks where synemu3 is. `--qt FILE` uses a Qt source package you already have |
+| `synkit setup [PACKAGE]` | Once: fetches Qt's headers and builds the libraries, and asks where synemu3 is. With a SYNC 3 firmware package (folder, `.tar.gz` or `.zip`) apps can also read [the car's signals by name](signals.md). `--qt FILE` uses a Qt source package you already have |
 | `synkit new TEMPLATE FOLDER` | Starts an app from the template `qml`, `qt` or `gles` |
 | `synkit build [FOLDER]` | Builds it into `build/<name>/`. `--verbose` shows every command |
 | `synkit run [FOLDER]` | Builds it and runs it on a unit in synemu3. `--emulator DIR` says where synemu3 is and is remembered; `--seconds N` shows the output that long and leaves the app running |
@@ -42,3 +42,24 @@ Windows `.\synkit`.
 | `"kind"` | needed. `"qml"`: QML only. `"qt"`: QML and C++. `"native"`: C or C++ without Qt |
 | `"flags"` | more options for the compiler |
 | `"title"`, `"version"`, `"author"` | for the package, see [install.md](install.md) |
+
+## Building on GitHub
+
+Setup needs no firmware and asks nothing when nobody is there to answer, so GitHub can build your app. For an app at the top of your
+repository, `.github/workflows/build.yml`:
+
+```yaml
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: my-app}
+      - uses: actions/checkout@v4
+        with: {repository: carp3/synkit3, path: synkit3}
+      - run: synkit3/synkit setup < /dev/null
+      - run: synkit3/synkit package my-app
+      - uses: actions/upload-artifact@v4
+        with: {name: usb, path: my-app/build/*.zip}
+```
